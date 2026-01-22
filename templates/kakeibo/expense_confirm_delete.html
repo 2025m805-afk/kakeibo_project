@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+  <h2>削除確認</h2>
+  <p>{{ budget.month|date:"Y-m" }} / {{ budget.category.name }} / ¥{{ budget.amount }} を削除しますか？</p>
+  <form method="post">
+    {% csrf_token %}
+    <button class="btn btn-danger" type="submit">削除</button>
+    <a class="btn" href="/budget/" style="margin-left:8px;">キャンセル</a>
+  </form>
+</div>
+{% endblock %}

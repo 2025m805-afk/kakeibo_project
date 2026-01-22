@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="card">
+  <h2>ダッシュボード（{{ month|date:"Y-m" }}）</h2>
+  <p>今月の支出合計：¥{{ total_spent }}</p>
+  <a class="btn" href="/expense/new/">支出を追加</a>
+</div>
+
+<div class="card">
+  <h3>予算の進捗</h3>
+  {% if budget_rows %}
+    {% for r in budget_rows %}
+      <div style="margin:10px 0;">
+        <div><b>{{ r.budget.category.name }}</b>：¥{{ r.used }} / ¥{{ r.budget.amount }}（{{ r.pct }}%）</div>
+        <div class="bar"><div style="width:{{ r.pct }}%;"></div></div>
+      </div>
+    {% endfor %}
+    <p>※ 予算は <a href="/budget/">/budget/</a> で設定できます。</p>
+  {% else %}
+    <p>今月の予算が未設定です。<a href="/budget/">/budget/</a> で設定してください。</p>
+  {% endif %}
+</div>
+
+<div class="card">
+  <h3>支出一覧（今月）</h3>
+  <table>
+    <tr>
+      <th>日付</th><th>カテゴリ</th><th>内容</th><th>金額</th><th>操作</th>
+    </tr>
+    {% for e in expenses %}
+    <tr>
+      <td>{{ e.date }}</td>
+      <td>{{ e.category.name }}</td>
+      <td>{{ e.description }}</td>
+      <td>¥{{ e.amount }}</td>
+      <td>
+        <a class="btn" href="/expense/{{ e.id }}/edit/">編集</a>
+        <a class="btn btn-danger" href="/expense/{{ e.id }}/delete/">削除</a>
+      </td>
+    </tr>
+    {% empty %}
+    <tr><td colspan="5">まだ支出がありません。</td></tr>
+    {% endfor %}
+  </table>
+</div>
+
+{% endblock %}
